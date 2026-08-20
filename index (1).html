@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFI | Assessment & Student Learning</title>
+<meta name="description" content="New Faculty Institute: Assessment & Student Learning at Palo Alto College.">
+<style>
+:root{
+  --pac:#009383;
+  --pac-dark:#006f64;
+  --navy:#183744;
+  --ink:#20313a;
+  --muted:#5f6f78;
+  --paper:#ffffff;
+  --bg:#f4f7f7;
+  --soft:#e8f5f3;
+  --gold:#e9b949;
+  --rose:#b65b73;
+  --blue:#4f7fb3;
+  --purple:#7967a8;
+  --line:#d9e4e4;
+  --shadow:0 14px 40px rgba(25,55,68,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.55;
+}
+a{color:var(--pac-dark)}
+a:hover{color:var(--navy)}
+.skip-link{
+  position:absolute; left:-999px; top:0; background:#fff; color:#000; padding:.75rem 1rem; z-index:9999;
+}
+.skip-link:focus{left:1rem;top:1rem}
+.topbar{
+  height:8px;
+  background:linear-gradient(90deg,var(--pac) 0 35%, var(--gold) 35% 50%, var(--blue) 50% 67%, var(--rose) 67% 83%, var(--purple) 83%);
+}
+.site-header{
+  background:linear-gradient(135deg,#0f2e3b 0%, #174a52 56%, #008777 100%);
+  color:white;
+  padding:1rem 0 4.5rem;
+}
+.wrap{width:min(1160px, calc(100% - 2rem)); margin-inline:auto}
+.nav{
+  display:flex; justify-content:space-between; align-items:center; gap:1rem;
+}
+.brand{
+  display:flex; align-items:center; gap:.8rem; font-weight:800; letter-spacing:.01em;
+}
+.brand-mark{
+  width:42px;height:42px;border:2px solid rgba(255,255,255,.75);border-radius:12px;
+  display:grid;place-items:center;font-weight:900;
+}
+.navlinks{display:flex;gap:.35rem;flex-wrap:wrap}
+.navlinks a{
+  color:white;text-decoration:none;padding:.55rem .75rem;border-radius:999px;font-size:.92rem;
+}
+.navlinks a:hover,.navlinks a:focus{background:rgba(255,255,255,.13);outline:none}
+.hero{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding-top:3.1rem;
+}
+.eyebrow{
+  display:inline-block;text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:.78rem;
+  color:#ccefeb;margin-bottom:.75rem;
+}
+h1{
+  font-size:clamp(2.4rem,6vw,5.25rem);line-height:.95;margin:.1rem 0 1rem;letter-spacing:-.055em;
+}
+.hero p{font-size:1.16rem;max-width:720px;color:#e4f0f0}
+.hero-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.25rem}
+.pill{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.6rem .8rem;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.20);border-radius:999px;font-weight:700;font-size:.92rem
+}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--ink);padding:1.25rem;border-radius:24px;box-shadow:var(--shadow);
+}
+.hero-card .time{font-size:2.1rem;font-weight:900;color:var(--pac-dark);letter-spacing:-.04em}
+.hero-card h2{font-size:1.22rem;margin:.35rem 0}
+.hero-card p{color:var(--muted);font-size:.95rem;margin:.4rem 0 1rem}
+.button{
+  appearance:none;border:0;border-radius:12px;padding:.75rem 1rem;font-weight:800;cursor:pointer;
+  background:var(--pac);color:white;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.button:hover,.button:focus{background:var(--pac-dark);color:white}
+.button.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.button.secondary:hover{background:#f5f7f7}
+.button.dark{background:var(--navy)}
+main{margin-top:-2.1rem}
+.section{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 7px 25px rgba(25,55,68,.05);padding:clamp(1.1rem,3vw,2rem);margin-bottom:1rem;
+}
+.section h2{font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.025em;margin:.1rem 0 .45rem}
+.section-intro{color:var(--muted);max-width:860px;margin:0 0 1.35rem}
+.kicker{color:var(--pac-dark);text-transform:uppercase;font-size:.78rem;letter-spacing:.11em;font-weight:900}
+.agenda{
+  display:grid;grid-template-columns:130px 1fr 170px;gap:0;border-top:1px solid var(--line)
+}
+.agenda-row{display:contents}
+.agenda-row>div{
+  padding:1rem .75rem;border-bottom:1px solid var(--line)
+}
+.agenda-time{font-weight:900;color:var(--navy)}
+.agenda-title{font-weight:800}
+.agenda-title small{display:block;color:var(--muted);font-weight:500;margin-top:.2rem}
+.owner{font-size:.88rem;color:var(--muted);text-align:right}
+.agenda-row.feature>div{background:var(--soft)}
+.agenda-row.lunch>div{background:#fbf7e9}
+.activity-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1rem
+}
+.prompt-card{
+  border:1px solid var(--line);border-radius:15px;padding:1rem;background:#fff;min-height:180px;
+}
+.prompt-card strong{display:block;font-size:1.02rem;margin-bottom:.45rem;color:var(--navy)}
+.level{display:none;color:var(--pac-dark);font-weight:900;text-transform:uppercase;font-size:.72rem;letter-spacing:.09em;margin-bottom:.45rem}
+.facilitator-on .level{display:block}
+.reading-card{
+  display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;background:var(--soft);
+  border:1px solid #cfe8e4;border-radius:15px;padding:1rem 1.1rem;margin:1rem 0;
+}
+.reading-card h3{margin:0 0 .25rem}
+.reading-card p{margin:0;color:var(--muted)}
+.timeline{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem;margin:.8rem 0 1.2rem;
+}
+.timeline div{border-top:4px solid var(--pac);padding-top:.55rem;font-size:.9rem}
+.timeline strong{display:block;color:var(--navy)}
+.callout{
+  border-left:5px solid var(--gold);background:#fffaf0;padding:1rem 1.1rem;border-radius:0 14px 14px 0;margin:1rem 0
+}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.lane{
+  border:2px solid var(--line);border-radius:18px;padding:1.15rem;background:white;position:relative;transition:.2s ease
+}
+.lane:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.lane.selected{border-color:var(--pac);box-shadow:0 0 0 4px rgba(0,147,131,.10)}
+.lane h3{margin:.1rem 0 .35rem;font-size:1.3rem}
+.lane p{color:var(--muted)}
+.lane button{width:100%;margin-top:.55rem}
+.session-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.session-card{border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.session-card h3{margin:.15rem 0 .35rem}
+.session-card p{color:var(--muted)}
+.tag{display:inline-flex;padding:.28rem .55rem;border-radius:999px;background:var(--soft);color:var(--pac-dark);font-weight:800;font-size:.75rem}
+.lenses{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1rem}
+.lens{border:1px solid var(--line);border-radius:14px;padding:1rem;background:#fff}
+.lens h3{font-size:1.02rem;margin:.1rem 0 .35rem;color:var(--navy)}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{font-weight:800;display:block;margin-bottom:.35rem}
+textarea,select,input{
+  width:100%;border:1px solid #bacaca;border-radius:12px;padding:.8rem;font:inherit;background:white;color:var(--ink)
+}
+textarea{min-height:130px;resize:vertical}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.facilitator-note{
+  display:none;background:#f2eef9;border:1px solid #d7cde9;padding:1rem;border-radius:14px;margin:1rem 0
+}
+.facilitator-on .facilitator-note{display:block}
+.modebar{
+  position:fixed;right:1rem;bottom:1rem;z-index:50;background:white;border:1px solid var(--line);box-shadow:var(--shadow);
+  padding:.55rem;border-radius:15px;display:flex;gap:.5rem;align-items:center
+}
+.modebar span{font-size:.8rem;color:var(--muted);padding-left:.35rem}
+.footer{padding:2rem 0 4rem;color:var(--muted);text-align:center;font-size:.9rem}
+details{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;background:#fff;margin:.55rem 0}
+summary{cursor:pointer;font-weight:800}
+.status{font-size:.88rem;color:var(--pac-dark);font-weight:800;min-height:1.3em}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .activity-grid{grid-template-columns:1fr 1fr}
+  .lanes,.lenses{grid-template-columns:1fr 1fr}
+  .session-grid,.plan-grid{grid-template-columns:1fr}
+  .agenda{grid-template-columns:100px 1fr}
+  .owner{display:none}
+}
+@media (max-width:600px){
+  .navlinks{display:none}
+  .activity-grid,.lanes,.lenses,.timeline{grid-template-columns:1fr}
+  h1{font-size:2.8rem}
+  .reading-card{grid-template-columns:1fr}
+  .agenda{grid-template-columns:82px 1fr}
+  .agenda-row>div{padding:.8rem .45rem}
+  .modebar span{display:none}
+}
+@media print{
+  .topbar,.nav,.modebar,.actions,.button{display:none!important}
+  body{background:white}
+  .site-header{background:white!important;color:var(--ink);padding:0}
+  .hero{display:block;padding:0}
+  .hero p{color:var(--ink)}
+  main{margin-top:0}
+  .section{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">NFI</span><span>New Faculty Institute</span></div>
+      <div class="navlinks">
+        <a href="#agenda">Agenda</a>
+        <a href="#common-read">Common Read</a>
+        <a href="#pathways">Pathways</a>
+        <a href="#sessions">Sessions</a>
+        <a href="#makeover">Makeover</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Palo Alto College • September 10 or 11, 2026</span>
+        <h1>Assessment &amp;<br>Student Learning</h1>
+        <p>A day built around one deceptively simple question: <strong>What counts as convincing evidence that students learned what we intended them to learn?</strong></p>
+        <div class="hero-meta">
+          <span class="pill">Planning Draft • Fall 2026</span>
+          <span class="pill">9:00 AM–3:00 PM</span>
+          <span class="pill">Lunch 12:00–1:00</span>
+          <span class="pill">Palo Alto College</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="First activity">
+        <div class="time">9:20</div>
+        <h2>How Do You Know They Learned It?</h2>
+        <p>Our first substantive activity uses one common reading and five different ways of demonstrating learning.</p>
+        <a class="button" href="#common-read">Start the Common Read</a>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<section id="agenda" class="section">
+  <span class="kicker">Run of show</span>
+  <h2>Agenda</h2>
+  <p class="section-intro">The day moves from evidence of learning, to transparent assignment design, to student metacognition, and finally to the challenge AI creates for traditional assessment evidence.</p>
+
+  <div class="agenda" role="table" aria-label="NFI agenda">
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">9:00–9:10</div>
+      <div role="cell"><span class="agenda-title">Welcome to Palo Alto College<small>A brief welcome from PAC leadership.</small></span></div>
+      <div class="owner" role="cell">PAC VIP</div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">9:10–9:20</div>
+      <div role="cell"><span class="agenda-title">NFI Welcome + Icebreaker<small>Frame the day and get the room moving.</small></span></div>
+      <div class="owner" role="cell">NFI Team</div>
+    </div>
+    <div class="agenda-row feature" role="row">
+      <div class="agenda-time" role="cell">9:20–10:05</div>
+      <div role="cell"><span class="agenda-title">How Do You Know They Learned It?<small>Common-read activity centered on evidence and cognitive demand.</small></span></div>
+      <div class="owner" role="cell">Fellow</div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">10:05–10:15</div>
+      <div role="cell"><span class="agenda-title">Break</span></div>
+      <div class="owner" role="cell"></div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">10:15–11:00</div>
+      <div role="cell"><span class="agenda-title">TILT: Making the Path to Success Visible<small>Purpose, task, and criteria as tools for clearer assessment design.</small></span></div>
+      <div class="owner" role="cell">PAC Expert</div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">11:00–11:45</div>
+      <div role="cell"><span class="agenda-title">Do They Know What They Know?<small>Metacognition, calibration, and student self-monitoring.</small></span></div>
+      <div class="owner" role="cell">Fellow / Facilitator</div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">11:45–12:00</div>
+      <div role="cell"><span class="agenda-title">Morning Synthesis<small>Connect evidence, transparency, and metacognition.</small></span></div>
+      <div class="owner" role="cell">NFI Team</div>
+    </div>
+    <div class="agenda-row lunch" role="row">
+      <div class="agenda-time" role="cell">12:00–1:00</div>
+      <div role="cell"><span class="agenda-title">Lunch</span></div>
+      <div class="owner" role="cell"></div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">1:00–1:45</div>
+      <div role="cell"><span class="agenda-title">SOBI vs. Non-Academic Misconduct<small>District processes, responsibilities, and student support.</small></span></div>
+      <div class="owner" role="cell">District Student Success</div>
+    </div>
+    <div class="agenda-row feature" role="row">
+      <div class="agenda-time" role="cell">1:45–2:30</div>
+      <div role="cell"><span class="agenda-title">Reimagining Assessment in the Age of AI<small>When AI can produce the artifact, what evidence do we actually need?</small></span></div>
+      <div class="owner" role="cell">Scott</div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">2:30–2:40</div>
+      <div role="cell"><span class="agenda-title">Break</span></div>
+      <div class="owner" role="cell"></div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">2:40–2:55</div>
+      <div role="cell"><span class="agenda-title">One Assessment, One Change<small>Apply one lens from the day to a real course assessment.</small></span></div>
+      <div class="owner" role="cell">NFI Team</div>
+    </div>
+    <div class="agenda-row" role="row">
+      <div class="agenda-time" role="cell">2:55–3:00</div>
+      <div role="cell"><span class="agenda-title">Closing</span></div>
+      <div class="owner" role="cell">NFI Team</div>
+    </div>
+  </div>
+</section>
+
+<section id="common-read" class="section">
+  <span class="kicker">9:20–10:05 • Fellow-led</span>
+  <h2>How Do You Know They Learned It?</h2>
+  <p class="section-intro">Everyone reads the same short article. Each table is then asked to produce a different kind of evidence of learning. The differences become the lesson.</p>
+
+  <div class="reading-card">
+    <div>
+      <h3>Common Reading</h3>
+      <p><strong>“Can Classroom Cell Phone Bans Boost Grades?”</strong><br>Knowledge at Wharton • approximately five minutes</p>
+    </div>
+    <a class="button" href="https://knowledge.wharton.upenn.edu/article/can-classroom-cell-phone-bans-boost-grades/" target="_blank" rel="noopener">Open Article ↗</a>
+  </div>
+
+  <div class="timeline" aria-label="Common read timing">
+    <div><strong>9:20–9:28</strong>Read</div>
+    <div><strong>9:28–9:36</strong>Table task</div>
+    <div><strong>9:36–9:48</strong>Share out</div>
+    <div><strong>9:48–10:00</strong>Debrief</div>
+    <div><strong>10:00–10:05</strong>Reveal + bridge</div>
+  </div>
+
+  <div class="activity-grid">
+    <article class="prompt-card">
+      <span class="level">Remember</span>
+      <strong>Table A</strong>
+      Identify four important findings or facts from the article.
+    </article>
+    <article class="prompt-card">
+      <span class="level">Understand</span>
+      <strong>Table B</strong>
+      In your own words, explain the article’s central claim and the evidence supporting it.
+    </article>
+    <article class="prompt-card">
+      <span class="level">Apply</span>
+      <strong>Table C</strong>
+      You teach a class where phone use is becoming disruptive. Propose a policy and justify it using the article.
+    </article>
+    <article class="prompt-card">
+      <span class="level">Evaluate</span>
+      <strong>Table D</strong>
+      How convincing is the evidence? What else would you need before recommending a districtwide policy?
+    </article>
+    <article class="prompt-card">
+      <span class="level">Create</span>
+      <strong>Table E</strong>
+      Design an approach to classroom technology that reflects the research without completely banning devices.
+    </article>
+  </div>
+
+  <div class="callout">
+    <strong>Central debrief:</strong> If every group earned an 85%, would those grades tell us the same thing about student learning?
+  </div>
+
+  <div class="facilitator-note">
+    <strong>Facilitator reveal.</strong> Keep the cognitive levels hidden until after the share-out. The goal is not to teach Bloom’s Taxonomy as a lecture; it is to let participants experience how different tasks produce different evidence. Avoid shifting into formative vs. summative assessment or named CATs—those belong to the separate Classroom Assessment Techniques session.
+  </div>
+
+  <details>
+    <summary>Debrief questions</summary>
+    <ul>
+      <li>What could you confidently say a learner knows or can do based on each response?</li>
+      <li>What could you <em>not</em> conclude from each response?</li>
+      <li>Which task required the strongest evidence of understanding?</li>
+      <li>If the learning outcome says “analyze,” what happens if our assessment only asks students to identify?</li>
+    </ul>
+  </details>
+</section>
+
+<section id="pathways" class="section">
+  <span class="kicker">Differentiation without tracking</span>
+  <h2>Choose Your Pathway</h2>
+  <p class="section-intro">Experience is uneven—and that is useful. Rather than sorting people into “beginner” and “advanced” groups, participants choose the kind of challenge that best matches the assessment they brought with them.</p>
+
+  <div class="lanes">
+    <article class="lane" data-lane="Build">
+      <span class="tag">Starting point</span>
+      <h3>Build</h3>
+      <p>I need to create or substantially rethink an assessment.</p>
+      <button class="button secondary lane-btn" type="button">Choose Build</button>
+    </article>
+    <article class="lane" data-lane="Refine">
+      <span class="tag">Solid foundation</span>
+      <h3>Refine</h3>
+      <p>I have an assessment that works, but I want to strengthen its clarity, alignment, cognitive demand, or feedback.</p>
+      <button class="button secondary lane-btn" type="button">Choose Refine</button>
+    </article>
+    <article class="lane" data-lane="Stress-Test">
+      <span class="tag">Push it further</span>
+      <h3>Stress-Test</h3>
+      <p>My assessment is pretty solid. I want to challenge its assumptions, AI resilience, and quality of evidence.</p>
+      <button class="button secondary lane-btn" type="button">Choose Stress-Test</button>
+    </article>
+  </div>
+  <p id="lane-status" class="status" aria-live="polite"></p>
+</section>
+
+<section id="sessions" class="section">
+  <span class="kicker">The learning arc</span>
+  <h2>Four Lenses on Assessment</h2>
+  <p class="section-intro">These sessions deliberately occupy different territory so they complement—not repeat—the separate Classroom Assessment Techniques session.</p>
+
+  <div class="session-grid">
+    <article class="session-card">
+      <span class="tag">Evidence</span>
+      <h3>Common Read</h3>
+      <p><strong>Question:</strong> What would count as convincing evidence that students learned what we intended?</p>
+    </article>
+    <article class="session-card">
+      <span class="tag">Transparency</span>
+      <h3>TILT</h3>
+      <p><strong>Question:</strong> Once we know what evidence we want, have we made the purpose, task, and criteria visible enough for students to produce it?</p>
+    </article>
+    <article class="session-card">
+      <span class="tag">Metacognition</span>
+      <h3>Do They Know What They Know?</h3>
+      <p><strong>Question:</strong> Can students accurately judge their own learning, compare expectation with performance, and adjust their strategy?</p>
+      <div class="callout"><strong>Simple cycle:</strong> Predict → Perform → Compare → Adjust</div>
+    </article>
+    <article class="session-card">
+      <span class="tag">AI</span>
+      <h3>Reimagining Assessment in the Age of AI</h3>
+      <p><strong>Question:</strong> If AI can produce the artifact, what exactly are we assessing—and what evidence must the student still make visible?</p>
+    </article>
+  </div>
+
+  <div class="facilitator-note">
+    <strong>Keep CATs distinct.</strong> Do not turn the metacognition session into another list of quick classroom checks. Center student calibration, self-explanation, error analysis, exam wrappers, prediction, and strategy adjustment. CATs asks what the instructor can learn about student understanding; metacognition asks what students can learn about their own learning.
+  </div>
+</section>
+
+<section id="makeover" class="section">
+  <span class="kicker">2:40–2:55</span>
+  <h2>One Assessment, One Change</h2>
+  <p class="section-intro">Choose one real assessment from your course. Use one lens from today and make one concrete change before you leave.</p>
+
+  <div class="lenses">
+    <article class="lens">
+      <h3>Evidence</h3>
+      <p>Does this task really show the learning I care about?</p>
+    </article>
+    <article class="lens">
+      <h3>Transparency</h3>
+      <p>Are the purpose, task, and criteria clear to students?</p>
+    </article>
+    <article class="lens">
+      <h3>Metacognition</h3>
+      <p>Where does the student stop and judge their own learning?</p>
+    </article>
+    <article class="lens">
+      <h3>AI</h3>
+      <p>Could AI generate a successful product without the student demonstrating the intended learning?</p>
+    </article>
+  </div>
+
+  <div class="plan-grid" style="margin-top:1.2rem">
+    <div>
+      <label for="lens">My lens</label>
+      <select id="lens">
+        <option value="">Choose one…</option>
+        <option>Evidence</option>
+        <option>Transparency / TILT</option>
+        <option>Metacognition</option>
+        <option>AI</option>
+      </select>
+    </div>
+    <div>
+      <label for="assessment">Assessment or assignment</label>
+      <input id="assessment" type="text" placeholder="e.g., Midterm essay, lab report, discussion board">
+    </div>
+    <div>
+      <label for="change">The one change I will make</label>
+      <textarea id="change" placeholder="Describe the specific change you plan to make."></textarea>
+    </div>
+    <div>
+      <label for="why">Why this change matters</label>
+      <textarea id="why" placeholder="What will this help you learn about student learning—or help students understand about their own learning?"></textarea>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="button" type="button" id="copy-plan">Copy My Plan</button>
+    <button class="button secondary" type="button" id="clear-plan">Clear</button>
+    <button class="button secondary" type="button" onclick="window.print()">Print Page</button>
+  </div>
+  <p id="plan-status" class="status" aria-live="polite"></p>
+</section>
+
+<section class="section">
+  <span class="kicker">Facilitator throughline</span>
+  <h2>Keep Coming Back to One Question</h2>
+  <div class="callout" style="border-left-color:var(--pac)">
+    <strong>What do I want students to know or be able to do? → What would convincing evidence look like? → What task will produce that evidence? → Does the task require the level of thinking I intended?</strong>
+  </div>
+  <p class="section-intro">That throughline gives the Fellow, the PAC TILT expert, the metacognition facilitator, and the AI session a shared language without making the day feel repetitive.</p>
+</section>
+
+</main>
+
+<div class="modebar" aria-label="Facilitator controls">
+  <span>View:</span>
+  <button id="mode-toggle" type="button" class="button secondary">Participant</button>
+</div>
+
+<footer class="footer">
+  <div class="wrap">New Faculty Institute • Assessment &amp; Student Learning • Palo Alto College</div>
+</footer>
+
+<script>
+(function(){
+  const body = document.body;
+  const toggle = document.getElementById('mode-toggle');
+  let facilitator = false;
+
+  toggle.addEventListener('click', () => {
+    facilitator = !facilitator;
+    body.classList.toggle('facilitator-on', facilitator);
+    toggle.textContent = facilitator ? 'Facilitator' : 'Participant';
+    toggle.setAttribute('aria-pressed', facilitator ? 'true' : 'false');
+  });
+
+  const laneButtons = document.querySelectorAll('.lane-btn');
+  const laneStatus = document.getElementById('lane-status');
+  laneButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lane').forEach(l => l.classList.remove('selected'));
+      const lane = btn.closest('.lane');
+      lane.classList.add('selected');
+      const name = lane.dataset.lane;
+      localStorage.setItem('nfi-lane', name);
+      laneStatus.textContent = 'Pathway selected: ' + name + '.';
+    });
+  });
+
+  const savedLane = localStorage.getItem('nfi-lane');
+  if(savedLane){
+    const lane = document.querySelector('.lane[data-lane="' + savedLane + '"]');
+    if(lane){ lane.classList.add('selected'); laneStatus.textContent = 'Pathway selected: ' + savedLane + '.'; }
+  }
+
+  const ids = ['lens','assessment','change','why'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    const saved = localStorage.getItem('nfi-' + id);
+    if(saved) el.value = saved;
+    el.addEventListener('input', () => localStorage.setItem('nfi-' + id, el.value));
+    el.addEventListener('change', () => localStorage.setItem('nfi-' + id, el.value));
+  });
+
+  const status = document.getElementById('plan-status');
+  document.getElementById('copy-plan').addEventListener('click', async () => {
+    const lane = localStorage.getItem('nfi-lane') || 'Not selected';
+    const text =
+`NFI — One Assessment, One Change
+Pathway: ${lane}
+Lens: ${document.getElementById('lens').value || 'Not selected'}
+Assessment: ${document.getElementById('assessment').value || ''}
+Change I will make: ${document.getElementById('change').value || ''}
+Why it matters: ${document.getElementById('why').value || ''}`;
+    try{
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Your plan was copied to the clipboard.';
+    }catch(e){
+      status.textContent = 'Copy was blocked by your browser. Select the text manually or use Print Page.';
+    }
+  });
+
+  document.getElementById('clear-plan').addEventListener('click', () => {
+    ids.forEach(id => {
+      document.getElementById(id).value = '';
+      localStorage.removeItem('nfi-' + id);
+    });
+    document.querySelectorAll('.lane').forEach(l => l.classList.remove('selected'));
+    localStorage.removeItem('nfi-lane');
+    laneStatus.textContent = '';
+    status.textContent = 'Plan cleared.';
+  });
+})();
+</script>
+</body>
+</html>
